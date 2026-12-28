@@ -107,6 +107,18 @@ in
           mode = "0600";
         };
 
+        sops.secrets."github/token" = { };
+        sops.templates."gh-hosts.yml" = {
+          path = "${config.xdg.configHome}/gh/hosts.yml";
+          mode = "0600";
+          content = ''
+            github.com:
+              user: BitRanger
+              oauth_token: "${config.sops.placeholder."github/token"}"
+              git_protocol: https
+          '';
+        };
+
         home.file.".ssh/id_ed25519.pub".text = sshKeys.personal + "\n";
       };
 
