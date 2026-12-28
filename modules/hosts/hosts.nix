@@ -7,10 +7,9 @@
     hardware = {
       disk = {
         id = "nvme-eui.0025385751a0a050"; # Check via: lsblk -o NAME,UUID
-	main-partition-size = "100%";
+        main-partition-size = "100%";
       };
       ram = "32G";
-      usbKeyTimeout = 5;
     };
     users.bitranger = { };
   };
@@ -27,10 +26,9 @@
     hardware = {
       disk = {
         id = "ata-APPLE_SSD_SM0128G_S1W1NYAH310753"; # Check via: lsblk -o NAME,UUID
-	main-partition-size = "100%";
+        main-partition-size = "100%";
       };
       ram = "8G";
-      usbKeyTimeout = 5;
     };
     users.bitranger = { };
   };
@@ -40,10 +38,9 @@
     hardware = {
       disk = {
         id = "nvme-eui.0000000000000000707c181d26007cbe"; # Check via: lsblk -o NAME,UUID
-	main-partition-size = "733G"; # leaves approximately 700gb for actual storage and 32gb for hibernation
+        main-partition-size = "100%";
       };
       ram = "32G";
-      usbKeyTimeout = 5;
     };
     users.bitranger = { };
   };

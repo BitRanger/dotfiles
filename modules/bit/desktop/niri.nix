@@ -16,8 +16,7 @@
     };
 
     noctalia-greeter = {
-      url = "github:noctalia-dev/noctalia-greeter";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:noctalia-dev/noctalia-greeter/cachix";
     };
   };
   flake-file.nixConfig = {
@@ -57,7 +56,7 @@
         substituters = [
           "https://noctalia.cachix.org"
           #"https://niri.cachix.org"
-          "https://niri-epiryen.cachix.org"
+          "https://niri-epireyn.cachix.org"
         ];
         trusted-public-keys = [
           "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
@@ -171,7 +170,8 @@
               "session"
               "lock-and-suspend"
             ];
-	    outputs.eDP-1.scale = 2.0;
+            outputs.eDP-1.scale = 1.5;
+            outputs.eDP-1.variable-refresh-rate = true;
             layout = {
               gaps = 16;
               center-focused-column = "never";

@@ -15,12 +15,15 @@
     nixos = { pkgs, ... }: {
       imports = [ inputs.stylix.nixosModules.stylix ];
       stylix = {
-        enable = true;
-        autoEnable = true;
+        enable = false;
+        autoEnable = false;
         image = ../../../assets/wallpapers/default.jpg;
         #base16Scheme = "${pkgs.base16-schemes}/share/themes/nord.yaml";
         opacity.terminal = 0.8;
         opacity.applications = 0.1;
+        targets = {
+          qt.enable = false;
+        };
         cursor = {
           name = "Bibata-Modern-Classic";
           package = pkgs.bibata-cursors;
@@ -63,16 +66,20 @@
       {
         imports = [
           inputs.stylix.homeModules.stylix
-          inputs.papirus-dynamic.homeManagerModules.default
+          #  inputs.papirus-dynamic.homeManagerModules.default
         ];
         stylix = {
-          enable = true;
-          autoEnable = true;
+          enable = false;
+          autoEnable = false;
           image = ../../../assets/wallpapers/default.jpg;
           polarity = "dark";
           base16Scheme = "${pkgs.base16-schemes}/share/themes/nord.yaml";
           opacity.terminal = 0.8;
           opacity.applications = 0.8;
+          targets = {
+            qt.enable = false;
+            kde.enable = false;
+          };
           cursor = {
             name = "Bibata-Modern-Classic";
             package = pkgs.bibata-cursors;

@@ -1,15 +1,14 @@
 { inputs, ... }:
 {
   flake-file.inputs.umbriel = {
-    url = "github:noctalia-dev/umbriel";
-    inputs.nixpkgs.follows = "nixpkgs";
+    url = "github:noctalia-dev/umbriel/cachix";
   };
 
   bit.desktop.umbriel = {
-    nixos = {pkgs, ...}:{
+    nixos = { pkgs, ... }: {
       imports = [ inputs.umbriel.nixosModules.default ];
       programs.umbriel.enable = true;
-      };
+    };
 
     homeManager =
       {
@@ -19,8 +18,8 @@
         ...
       }:
       {
-        imports = [inputs.umbriel.homeModules.default];
-	programs.umbriel.enable = true;
+        imports = [ inputs.umbriel.homeModules.default ];
+        programs.umbriel.enable = true;
       };
   };
 }

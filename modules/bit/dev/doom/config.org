@@ -161,7 +161,7 @@
        (nix +lsp +fmt +tree-sitter)               ; I hereby declare "nix geht mehr!"
        ;;ocaml             ; an objective camel
        ;;odin              ; C, minus its footguns
-       (org +dragndrop +gnuplot +hugo +crypt +journal +jupyter +noter +pandoc +pomodoro +present +pretty +roam)               ; organize your plain life in plain text
+       (org +dragndrop +gnuplot +hugo +crypt +journal +noter +pandoc +pomodoro +present +pretty +roam)               ; organize your plain life in plain text
        ;;php               ; perl's insecure younger brother
        ;;plantuml          ; diagrams for confusing people more
        ;;graphviz          ; diagrams for confusing yourself even more
@@ -227,8 +227,10 @@
 ;; See 'C-h v doom-font' for documentation and more examples of what they
 ;; accept. For example:
 ;;
-(setq doom-font (font-spec :family "Iosevka Nerd Font" :size 14 :weight 'semi-light)
-      doom-variable-pitch-font (font-spec :family "Overpass Nerd Font" :size 15))
+
+;; Need float font sizes to allow it to scale with .Xresources DPI, as integers are pixels and floats are font point sizes
+(setq doom-font (font-spec :family "Iosevka Nerd Font" :size 10.5 :weight 'semi-light)
+      doom-variable-pitch-font (font-spec :family "Overpass Nerd Font" :size 11.25))
 ;;
 ;; If you or Emacs can't find your font, use 'M-x describe-font' to look them
 ;; up, `M-x eval-region' to execute elisp code, and 'M-x doom/reload-font' to
@@ -238,7 +240,7 @@
 ;; There are two ways to load a theme. Both assume the theme is installed and
 ;; available. You can either set `doom-theme' or manually load a theme with the
 ;; `load-theme' function. This is the default:
-(setq doom-theme 'doom-nord)
+(setq doom-theme 'doom-one)
 
 ;; This determines the style of line numbers in effect. If set to `nil', line
 ;; numbers are disabled. For relative line numbers, set this to `relative'.
@@ -281,31 +283,9 @@
 ;; they are implemented.
 
 ;; Stylix Theme
-(use-package! base16-stylix-theme)
-(require 'base16-stylix-theme)
+;;(use-package! base16-stylix-theme)
+;;(require 'base16-stylix-theme)
 ;;(setq doom-theme 'base16-stylix)
-
-(set-frame-parameter nil 'alpha-background 80)              ; make current frame transparent
-(add-to-list 'default-frame-alist '(alpha-background . 80)) ; make new frames transparent
-(defun my/toggle-window-transparency ()
-  "Toggle current frame's background transparency."
-  (interactive)
-  (let* ((desired-alpha 80)
-         (current-alpha (frame-parameter nil 'alpha-background)))
-    (if (equal current-alpha desired-alpha)
-        (progn
-          (set-frame-parameter nil 'alpha-background nil)
-          (setq default-frame-alist (assq-delete-all 'alpha-background default-frame-alist)))
-      (progn
-        (set-frame-parameter nil 'alpha-background desired-alpha)
-        (add-to-list 'default-frame-alist '(alpha-background . 80))))))
-(defcustom transparency-percentage 80
-  "Emacs GUI Transparency Percentage"
-  :set (lambda (sym val)
-         (set-frame-parameter nil 'alpha-background (sym val))              ; make current frame transparent
-(add-to-list 'default-frame-alist '(alpha-background . (sym val))) ; make new frames transparent
-         )
-  )
 #+end_src
 * packages.el
 #+begin_src emacs-lisp :tangle packages.el

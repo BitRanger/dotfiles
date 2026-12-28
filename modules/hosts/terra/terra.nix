@@ -10,6 +10,7 @@
       den.aspects.roles.dev
       bit.desktop.stylix
       den.aspects.roles.gaming
+      bit.hardware.framework
     ];
     # host NixOS configuration
     nixos =

@@ -2,6 +2,7 @@
   bit.desktop.kde = {
     nixos = {
       services.desktopManager.plasma6.enable = true;
+
       #nixpkgs.overlays = [
       #  (final: prev: {
       #    kdePackages = prev.kdePackages.overrideScope (

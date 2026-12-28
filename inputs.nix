@@ -25,6 +25,7 @@
     url = "github:nix-community/home-manager";
   };
   import-tree.url = "github:denful/import-tree";
+  neomacs.url = "github:eval-exec/neomacs/v0.0.22";
   niri = {
     inputs.nixpkgs.follows = "nixpkgs";
     url = "github:epireyn/niri-flake";
@@ -37,12 +38,13 @@
     inputs.nixpkgs.follows = "nixpkgs";
     url = "github:4evy/nixcord";
   };
+  nixos-hardware = {
+    inputs.nixpkgs.follows = "nixpkgs";
+    url = "github:NixOS/nixos-hardware/master";
+  };
   nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
   noctalia.url = "github:noctalia-dev/noctalia/cachix";
-  noctalia-greeter = {
-    inputs.nixpkgs.follows = "nixpkgs";
-    url = "github:noctalia-dev/noctalia-greeter";
-  };
+  noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter/cachix";
   papirus-dynamic = {
     inputs.nixpkgs.follows = "nixpkgs";
     url = "gitlab:paridhips/papirus-dynamic";
@@ -59,10 +61,7 @@
     inputs.nixpkgs.follows = "nixpkgs";
     url = "github:nix-community/stylix";
   };
-  umbriel = {
-    inputs.nixpkgs.follows = "nixpkgs";
-    url = "github:noctalia-dev/umbriel";
-  };
+  umbriel.url = "github:noctalia-dev/umbriel/cachix";
   zen-browser = {
     inputs = {
       home-manager.follows = "home-manager";

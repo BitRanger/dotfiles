@@ -18,6 +18,10 @@ in
     ];
 
     nixos = _: {
+      nix.settings.trusted-users = [
+        "root"
+        "bitranger"
+      ]; # or "@wheel"
       sops.secrets."users/bitranger/password".neededForUsers = true;
 
       # GNOME sets the avatar through accountsservice, which copies the image
@@ -97,6 +101,13 @@ in
         xdg.configFile."git/allowed_signers".text = lib.concatMapStrings (k: "${email.personal} ${k}\n") (
           lib.attrValues sshKeys
         );
+
+        sops.secrets."ssh/id_ed25519" = {
+          path = "${config.home.homeDirectory}/.ssh/id_ed25519";
+          mode = "0600";
+        };
+
+        home.file.".ssh/id_ed25519.pub".text = sshKeys.personal + "\n";
       };
 
     # user can provide NixOS configurations

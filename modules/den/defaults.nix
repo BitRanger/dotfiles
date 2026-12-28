@@ -5,4 +5,9 @@
 
   # enable hm by default
   den.schema.user.classes = lib.mkDefault [ "homeManager" ];
+
+  den.schema.host.includes = [
+    den.batteries.user-aspects
+    den.batteries.mutual-provider
+  ];
 }

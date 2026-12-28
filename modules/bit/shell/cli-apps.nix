@@ -6,7 +6,7 @@
       { pkgs, ... }:
       {
 
-	  stylix.targets.zellij.enable = true;
+        stylix.targets.zellij.enable = true;
         programs = {
           bat = {
             enable = true;
@@ -64,7 +64,7 @@
         home.packages = with pkgs; [
           ripgrep
           fd
-	  jq
+          jq
           unzip
           coreutils
           bc # arbitrary-precision calculator
@@ -74,7 +74,7 @@
           nixd # Nix language server
           nixfmt # Nix formatter
           nvd # Nix version diff
-	  wl-clipboard
+          wl-clipboard
         ];
       };
   };

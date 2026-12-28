@@ -55,28 +55,25 @@
                 icon = "chill";
               };
             };
+            profiles.default.containersForce = true;
             profiles.default.spacesForce = true; # Delete spaces not declared here
             profiles.default.spaces = {
               "Personal" = {
-                id = "c9dd1ce0-2750-4c16-a398-43cd615291ac";
                 container = 1;
                 position = 0;
                 icon = "🏠";
               };
               "College" = {
-                id = "9641fa73-b023-4c6f-a116-8fd835278c8c";
                 container = 2;
                 position = 1;
                 icon = "📚";
               };
               "Dev" = {
-                id = "020c3c06-810f-4ac5-9274-79fd60804843";
                 container = 3;
                 position = 2;
                 icon = "💾";
               };
               "Chill" = {
-                id = "43da2845-f2a9-4354-b533-4926ec55c1c8";
                 container = 4;
                 position = 3;
                 icon = "🫠";
@@ -101,15 +98,21 @@
               };
             };
             profiles.default.settings = {
-              /**
-                use double quotes!
-              */
+              # use double quotes!
               "zen.workspaces.continue-where-left-off" = true;
               "zen.view.compact.hide-tabbar" = true;
               "zen.urlbar.behavior" = "float";
               "zen.welcome-screen.seen" = true;
               "zen.theme.gradient.show-custom-colors" = true;
-              "zen.theme.acrylic-elements" = true;
+              "zen.theme.acrylic-elements" = false;
+              # Power / battery optimizations
+              "media.ffmpeg.vaapi.enabled" = true;
+              "media.hardware-video-decoding.force-enabled" = true;
+              "widget.dmabuf.force-enabled" = true;
+              "media.suspend-background-video.enabled" = true;
+              "browser.tabs.unloadOnLowMemory" = true;
+              "dom.timeout.enable_budget_timer_throttling" = true;
+              "dom.timeout.throttling_delay" = 10000;
             };
             # Three-layer configuration overview:
             #
