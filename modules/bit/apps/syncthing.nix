@@ -33,7 +33,7 @@
           #}
         ];
         services.syncthing = {
-          enable = true;
+          enable = host.syncthing.id != "";
           key = config.sops.secrets."syncthing/${host.name}/key".path;
           cert = config.sops.secrets."syncthing/${host.name}/cert".path;
           guiCredentials = {

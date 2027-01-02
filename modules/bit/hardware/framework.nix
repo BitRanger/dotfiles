@@ -6,7 +6,7 @@
   };
   bit.hardware.framework = { host, ... }: {
     nixos =
-      { pkgs, ... }:
+      { lib, pkgs, ... }:
       let
         powerModeScript = pkgs.writeShellApplication {
           name = "power-mode";
@@ -376,12 +376,45 @@
                         esac
           '';
         };
+
+        swapCapsEscScript = pkgs.writeShellApplication {
+          name = "swap-caps-esc";
+          runtimeInputs = [ pkgs.framework-tool ];
+          text = ''
+            # Framework Laptop 13 EC matrix:
+            #   Caps Lock: row 4, col 4 (default scancode 0x0058)
+            #   Escape:    row 7, col 5 (default scancode 0x0076)
+            framework_tool --remap-key 4 4 0x0076
+            framework_tool --remap-key 7 5 0x0058
+          '';
+        };
       in
       {
         imports = [
           inputs.nixos-hardware.nixosModules.framework-intel-core-ultra-series3
         ];
-        environment.systemPackages = [ powerModeScript ];
+        environment.systemPackages = [
+          powerModeScript
+          swapCapsEscScript
+        ];
+        systemd.services.swap-caps-esc = {
+          description = "Swap Caps Lock and Escape via framework_tool";
+          wantedBy = [
+            "multi-user.target"
+            "hibernate.target"
+            "suspend-then-hibernate.target"
+            "hybrid-sleep.target"
+          ];
+          after = [
+            "systemd-hibernate.service"
+            "systemd-suspend-then-hibernate.service"
+            "systemd-hybrid-sleep.service"
+          ];
+          serviceConfig = {
+            Type = "oneshot";
+            ExecStart = lib.getExe swapCapsEscScript;
+          };
+        };
         services.fwupd = {
           enable = true;
           extraRemotes = [ "lvfs-testing" ];
@@ -416,6 +449,29 @@
           HandleLidSwitchExternalPower = "suspend";
         };
         hardware.enableRedistributableFirmware = true;
+      };
+
+    homeManager =
+      {
+        lib,
+        osConfig,
+        pkgs,
+        ...
+      }:
+      lib.mkIf osConfig.services.desktopManager.plasma6.enable {
+        home.activation.configurePowerdevil = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+          rc="$HOME/.config/powerdevilrc"
+          kwriteconfig6="${pkgs.kdePackages.kconfig}/bin/kwriteconfig6"
+
+          $kwriteconfig6 --file "$rc" --group AC --group Performance --key PowerProfile performance
+          $kwriteconfig6 --file "$rc" --group AC --group RunScript --key ProfileLoadCommand "/run/current-system/sw/bin/power-mode perf --no-sudo"
+
+          $kwriteconfig6 --file "$rc" --group Battery --group Performance --key PowerProfile power-saver
+          $kwriteconfig6 --file "$rc" --group Battery --group RunScript --key ProfileLoadCommand "/run/current-system/sw/bin/power-mode ultra --no-sudo"
+          $kwriteconfig6 --file "$rc" --group Battery --group SuspendAndShutdown --key SleepMode 3
+
+          $kwriteconfig6 --file "$rc" --group LowBattery --group RunScript --key ProfileLoadCommand "/run/current-system/sw/bin/power-mode ultra --no-sudo"
+        '';
       };
   };
 }

@@ -961,6 +961,7 @@
         "spicetify-nix": "spicetify-nix",
         "stylix": "stylix",
         "umbriel": "umbriel",
+        "x-plymouth": "x-plymouth",
         "zen-browser": "zen-browser"
       }
     },
@@ -1245,6 +1246,21 @@
         "owner": "noctalia-dev",
         "ref": "cachix",
         "repo": "umbriel",
+        "type": "github"
+      }
+    },
+    "x-plymouth": {
+      "locked": {
+        "lastModified": 1798458359,
+        "narHash": "sha256-QWLANTIAlnt6fagItdBEYOIePl5k7PaY3VKJtn6FPQg=",
+        "owner": "x-tech-laboratories",
+        "repo": "X-Plymouth",
+        "rev": "8ffcccc5132fc319f4edcc61dd57749b903727eb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "x-tech-laboratories",
+        "repo": "X-Plymouth",
         "type": "github"
       }
     },

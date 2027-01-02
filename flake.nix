@@ -83,6 +83,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
+    x-plymouth.url = "github:x-tech-laboratories/X-Plymouth";
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs = {

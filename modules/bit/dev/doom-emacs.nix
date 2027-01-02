@@ -75,13 +75,15 @@
           #package = pkgs.emacs-pgtk; # this overrides the emacs daemon to set vanilla emacs, by default, doom-emacs sets itself to this variable
           client.enable = true;
           defaultEditor = true;
-          #socketActivation.enable = true; #lazy activation, only starts on first launch
-          startWithUserSession = "graphical"; # starts with graphical session target
+          socketActivation.enable = true; # lazy activation, only starts on first launch
+          #startWithUserSession = "graphical"; # starts with graphical session target
         };
+
         home.packages = [
           pkgs.gcc
           pkgs.ispell
           (lib.lowPrio inputs.neomacs.packages.${pkgs.stdenv.hostPlatform.system}.default)
+          pkgs.clang-tools
         ];
       };
   };

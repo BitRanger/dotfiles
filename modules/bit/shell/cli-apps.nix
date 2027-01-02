@@ -5,7 +5,6 @@
     homeManager =
       { pkgs, ... }:
       {
-
         stylix.targets.zellij.enable = true;
         programs = {
           bat = {
@@ -39,6 +38,9 @@
           atuin = {
             enable = true;
             enableFishIntegration = true;
+          };
+          antigravity-cli = {
+            enable = true;
           };
           broot = {
             enable = true;

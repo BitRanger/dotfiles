@@ -87,6 +87,7 @@ in
           "render"
           "audio"
           "input"
+	  "dialout"
         ];
       };
 
